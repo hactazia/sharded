@@ -1,0 +1,49 @@
+{
+  "name": "sharded-api-server",
+  "version": "1.0.0",
+  "description": "REST API server with Express, WebSocket, Prisma and TypeScript",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node dist/index.js",
+    "dev": "npx ts-node index.ts",
+    "client": "npx ts-node client/index.ts",
+    "generate-certs": "npx ts-node tools/generate-certs.ts",
+    "prisma:generate": "npx prisma generate",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:studio": "npx prisma studio"
+  },
+  "keywords": [
+    "express",
+    "websocket",
+    "prisma",
+    "typescript",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@prisma/client": "^5.4.2",
+    "ajv": "^8.17.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "json-schema-ref-parser": "^9.0.9",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@types/socket.io": "^3.0.1",
+    "@types/socket.io-client": "^1.4.36",
+    "@types/cors": "^2.8.14",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.6.3",
+    "concurrently": "^8.2.1",
+    "nodemon": "^3.0.1",
+    "prisma": "^5.4.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.2.2"
+  }
+}

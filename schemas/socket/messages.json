@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Socket.IO Message Schemas",
+  "definitions": {
+    "PingMessage": {
+      "type": "object",
+      "properties": {
+        "timestamp": {
+          "type": "number",
+          "description": "Unix timestamp when the ping was sent"
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional message content"
+        }
+      },
+      "required": ["timestamp"],
+      "additionalProperties": false
+    },
+    "PongResponse": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pong"]
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Server timestamp when responding"
+        }
+      },
+      "required": ["status", "timestamp"],
+      "additionalProperties": false
+    },
+    "ShardStatus": {
+      "type": "object",
+      "properties": {
+        "online": {
+          "type": "boolean",
+          "description": "Whether the shard is online"
+        },
+        "lastSeen": {
+          "type": "number",
+          "description": "Unix timestamp of last activity"
+        },
+        "load": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "CPU/resource load percentage"
+        },
+        "availableSpace": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Available storage space in bytes"
+        },
+        "activeConnections": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Number of active connections"
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Additional shard metadata"
+        }
+      },
+      "required": ["online", "lastSeen"],
+      "additionalProperties": false
+    },
+    "FileOperation": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["upload", "download", "delete", "list", "metadata"]
+        },
+        "fileId": {
+          "type": "string",
+          "description": "Unique file identifier"
+        },
+        "fileName": {
+          "type": "string",
+          "description": "File name"
+        },
+        "path": {
+          "type": "string",
+          "description": "File path"
+        },
+        "metadata": {
+          "type": "object",
+          "description": "File metadata"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 0,
+          "description": "File size in bytes"
+        },
+        "hash": {
+          "type": "string",
+          "description": "File hash/checksum"
+        }
+      },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+    "ErrorReport": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["info", "warn", "error", "critical"]
+        },
+        "message": {
+          "type": "string",
+          "description": "Error message"
+        },
+        "code": {
+          "type": "string",
+          "description": "Error code"
+        },
+        "details": {
+          "type": "object",
+          "description": "Additional error details"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Unix timestamp when error occurred"
+        },
+        "stack": {
+          "type": "string",
+          "description": "Error stack trace"
+        }
+      },
+      "required": ["level", "message", "timestamp"],
+      "additionalProperties": false
+    }
+  }
+}
